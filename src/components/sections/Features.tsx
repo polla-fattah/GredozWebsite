@@ -1,9 +1,8 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
-import { fadeInUp, staggerContainer } from "@/lib/animations"
 import { TechGrid, AmbientGlow } from "@/components/ui/background-patterns"
+import { Reveal } from "@/components/ui/reveal"
 
 export function Features() {
   const t = useTranslations("Features")
@@ -29,18 +28,11 @@ export function Features() {
   return (
     <section id="why-gredoz" className="relative py-14 md:py-20 bg-background overflow-hidden border-t border-border/40 scroll-mt-24">
       <TechGrid mask="faded" />
-      <AmbientGlow position="bottom-right" className="opacity-45 md:opacity-40" />
+      <AmbientGlow position="bottom-right" className="opacity-65 md:opacity-60" />
 
       <div className="container max-w-7xl mx-auto px-4 relative z-10">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-col gap-8 md:gap-12"
-        >
-          {/* Section Header */}
-          <motion.div variants={fadeInUp} className="flex flex-col gap-4 max-w-3xl">
+        <div className="flex flex-col gap-8 md:gap-12">
+          <Reveal className="flex flex-col gap-4 max-w-3xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight">
               {t.rich("title", {
                 italic: (chunks) => <span className="text-foreground">{chunks}</span>
@@ -49,14 +41,13 @@ export function Features() {
             <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed">
               {t("subtitle")}
             </p>
-          </motion.div>
+          </Reveal>
 
-          {/* Clean, Simple 3-Card Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {items.map((item, idx) => (
-              <motion.div
+              <Reveal
                 key={idx}
-                variants={fadeInUp}
+                delay={idx * 75}
                 className="rounded-3xl border border-border/60 bg-card p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors hover:border-foreground/30 shadow-sm"
               >
                 <div className="flex flex-col gap-4">
@@ -70,10 +61,10 @@ export function Features() {
                     {item.desc}
                   </p>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

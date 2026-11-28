@@ -1,5 +1,7 @@
 import { Metadata } from "next"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { NextIntlClientProvider } from "next-intl"
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
+import { pickMessages } from "@/i18n/pick"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -22,5 +24,13 @@ export default async function Layout({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <>{children}</>;
+  const messages = await getMessages() as Record<string, unknown>;
+  return (
+    <NextIntlClientProvider
+      locale={locale}
+      messages={pickMessages(messages, ["ContactPage"])}
+    >
+      {children}
+    </NextIntlClientProvider>
+  );
 }

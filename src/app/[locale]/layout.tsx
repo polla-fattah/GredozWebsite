@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { pickMessages } from "@/i18n/pick";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
@@ -14,43 +15,28 @@ import SmoothScroll from "@/components/SmoothScroll";
 const arkanGraphik = localFont({
   src: [
     {
-      path: "../../fonts/Arkan_Graphik-Thin.ttf",
-      weight: "100",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/Arkan_Graphik-ExtraLight.ttf",
-      weight: "200",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/Arkan_Graphik-Light.ttf",
+      path: "../../fonts/Arkan_Graphik-Light.woff2",
       weight: "300",
       style: "normal",
     },
     {
-      path: "../../fonts/Arkan_Graphik-Regular.ttf",
+      path: "../../fonts/Arkan_Graphik-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../fonts/Arkan_Graphik-Medium.ttf",
+      path: "../../fonts/Arkan_Graphik-Medium.woff2",
       weight: "500",
       style: "normal",
     },
     {
-      path: "../../fonts/Arkan_Graphik-SemiBold.ttf",
+      path: "../../fonts/Arkan_Graphik-SemiBold.woff2",
       weight: "600",
       style: "normal",
     },
     {
-      path: "../../fonts/Arkan_Graphik-Bold.ttf",
+      path: "../../fonts/Arkan_Graphik-Bold.woff2",
       weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/Arkan_Graphik-Black.ttf",
-      weight: "900",
       style: "normal",
     },
   ],
@@ -157,23 +143,20 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // Ensure that the incoming `locale` is valid
   if (!routing.locales.includes(locale as "en" | "ar" | "ku")) {
     notFound();
   }
 
-  // Providing all messages to the client
-  // side is the easiest way to get started
-  const messages = await getMessages();
-
+  const allMessages = (await getMessages()) as Record<string, unknown>;
+  const layoutMessages = pickMessages(allMessages, ["Navbar", "Footer"]);
   const dir = locale === "ar" || locale === "ku" ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning className="overflow-x-hidden">
+    <html lang={locale} dir={dir} suppressHydrationWarning>
       <body
-        className={`${arkanGraphik.variable} font-sans antialiased min-h-screen flex flex-col selection:bg-foreground selection:text-background overflow-x-hidden w-full`}
+        className={`${arkanGraphik.variable} font-sans antialiased selection:bg-foreground selection:text-background`}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={layoutMessages}>
           <SmoothScroll>
             <ThemeProvider
               attribute="class"
@@ -181,9 +164,11 @@ export default async function LocaleLayout({
               enableSystem={false}
               disableTransitionOnChange
             >
-              <Navbar />
-              <main className="flex-1">{children}</main>
-              <Footer />
+              <div className="min-h-screen flex flex-col overflow-x-clip">
+                <Navbar />
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </div>
             </ThemeProvider>
           </SmoothScroll>
         </NextIntlClientProvider>

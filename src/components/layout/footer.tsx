@@ -1,18 +1,15 @@
 "use client"
 
+import Image from "next/image"
 import { useTranslations, useLocale } from "next-intl"
 import { Link } from "@/i18n/routing"
+import { getBrandLogo } from "@/lib/logo"
 
 export function Footer() {
   const t = useTranslations("Footer")
   const locale = useLocale()
 
-  const footerLogo =
-    locale === "ar"
-      ? "/logo/dark-mode-ar.png"
-      : locale === "ku"
-      ? "/logo/dark-mode-ku.png"
-      : "/logo/dark-mode.png"
+  const footerLogo = getBrandLogo(locale, "dark")
 
   const pages = [
     { label: t("home"), href: "/" },
@@ -44,14 +41,15 @@ export function Footer() {
             {/* Column 1: Brand & Contact Info */}
             <div className="lg:col-span-5 flex flex-col gap-6">
               <Link href="/" className="inline-block w-fit">
-                <img 
-                  src={footerLogo} 
-                  alt="Gredoz Logo" 
-                  width={240}
-                  height={64}
+                <Image
+                  src={footerLogo.src}
+                  alt="Gredoz Logo"
+                  width={footerLogo.width}
+                  height={footerLogo.height}
+                  unoptimized
                   loading="lazy"
                   decoding="async"
-                  className="h-14 sm:h-16 w-auto hover:opacity-80 transition-opacity" 
+                  className="h-14 sm:h-16 w-auto hover:opacity-80 transition-opacity"
                 />
               </Link>
               <p className="text-sm font-medium text-white/70 tracking-wide max-w-sm">

@@ -7,34 +7,16 @@ import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) {
-    return (
-      <button className={cn(buttonVariants({ variant: "outline", size: "icon" }), "shrink-0")}>
-        <span className="h-[1.2rem] w-[1.2rem]" />
-        <span className="sr-only">Toggle theme</span>
-      </button>
-    )
-  }
-
-  const isDark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+  const { resolvedTheme, setTheme } = useTheme()
 
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className={cn(buttonVariants({ variant: "outline", size: "icon" }), "shrink-0 transition-colors")}
     >
-      {isDark ? (
-        <Moon className="h-[1.2rem] w-[1.2rem]" />
-      ) : (
-        <Sun className="h-[1.2rem] w-[1.2rem]" />
-      )}
+      <Moon className="hidden h-[1.2rem] w-[1.2rem] dark:block" />
+      <Sun className="block h-[1.2rem] w-[1.2rem] dark:hidden" />
       <span className="sr-only">Toggle theme</span>
     </button>
   )

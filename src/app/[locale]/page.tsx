@@ -8,7 +8,9 @@ import { Faq } from "@/components/sections/Faq"
 import { Cta } from "@/components/sections/Cta"
 
 import { Metadata } from "next"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { NextIntlClientProvider } from "next-intl"
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
+import { pickMessages } from "@/i18n/pick"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -25,16 +27,37 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const messages = await getMessages() as Record<string, unknown>;
+  const homeMessages = {
+    ...pickMessages(messages, [
+      "Hero",
+      "About",
+      "Services",
+      "Process",
+      "Features",
+      "Engagement",
+      "Faq",
+      "Cta",
+    ]),
+    AboutPage: {
+      learnMore:
+        ((messages.AboutPage as { learnMore?: string } | undefined)?.learnMore) ??
+        "",
+    },
+  };
+
   return (
-    <div className="flex flex-col">
-      <Hero />
-      <AboutStats />
-      <Services />
-      <Process />
-      <Features />
-      <EngagementModels />
-      <Faq />
-      <Cta />
-    </div>
+    <NextIntlClientProvider locale={locale} messages={homeMessages}>
+      <div className="flex flex-col">
+        <Hero />
+        <AboutStats />
+        <Services />
+        <Process />
+        <Features />
+        <EngagementModels />
+        <Faq />
+        <Cta />
+      </div>
+    </NextIntlClientProvider>
   )
 }

@@ -1,14 +1,13 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
-import { fadeInUp, staggerContainer } from "@/lib/animations"
 import { TechGrid, AmbientGlow } from "@/components/ui/background-patterns"
-import { 
-  Headphones, 
-  Calendar, 
-  Cpu, 
-  ShieldCheck 
+import { Reveal } from "@/components/ui/reveal"
+import {
+  Headphones,
+  Calendar,
+  Cpu,
+  ShieldCheck
 } from "lucide-react"
 
 export function Process() {
@@ -44,18 +43,11 @@ export function Process() {
   return (
     <section id="process" className="relative py-14 md:py-20 bg-foreground text-background overflow-hidden">
       <TechGrid variant="dark" mask="faded" />
-      <AmbientGlow position="split" className="opacity-30 md:opacity-25" />
+      <AmbientGlow position="split" className="opacity-50 md:opacity-45" />
 
       <div className="container max-w-7xl mx-auto px-4 relative z-10">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-col gap-8 md:gap-12"
-        >
-          {/* Section Header */}
-          <motion.div variants={fadeInUp} className="flex flex-col gap-4 max-w-3xl">
+        <div className="flex flex-col gap-8 md:gap-12">
+          <Reveal className="flex flex-col gap-4 max-w-3xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight">
               {t.rich("title", {
                 italic: (chunks) => <span>{chunks}</span>
@@ -64,15 +56,14 @@ export function Process() {
             <p className="text-background/80 text-base md:text-lg font-light leading-relaxed">
               {t("subtitle")}
             </p>
-          </motion.div>
+          </Reveal>
 
-          {/* 4-Step Process Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
             {steps.map((step, index) => (
-              <motion.div
+              <Reveal
                 key={index}
-                variants={fadeInUp}
-                className="group relative flex flex-col justify-between p-7 rounded-3xl border border-background/10 bg-background/5 backdrop-blur-xl hover:border-background/30 hover:bg-background/10 transition-all shadow-none"
+                delay={index * 65}
+                className="group relative flex flex-col justify-between p-7 rounded-3xl border border-background/15 bg-background/[0.06] hover:border-background/30 hover:bg-background/10 transition-colors shadow-none"
               >
                 <div className="flex flex-col gap-5">
                   <div className="flex items-center justify-between">
@@ -92,10 +83,10 @@ export function Process() {
                     {step.desc}
                   </p>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

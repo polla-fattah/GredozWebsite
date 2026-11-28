@@ -2,9 +2,9 @@
 
 import { useState } from "react"
 import { useTranslations } from "next-intl"
-import { motion, AnimatePresence } from "framer-motion"
-import { fadeInUp, staggerContainer } from "@/lib/animations"
 import { TechGrid, AmbientGlow } from "@/components/ui/background-patterns"
+import { Reveal } from "@/components/ui/reveal"
+import { cn } from "@/lib/utils"
 import { Plus, Minus } from "lucide-react"
 
 export function Faq() {
@@ -27,18 +27,11 @@ export function Faq() {
   return (
     <section id="faq" className="relative py-14 md:py-20 bg-background text-foreground overflow-hidden border-t border-border/40">
       <TechGrid mask="faded" />
-      <AmbientGlow position="split" className="opacity-35 md:opacity-30" />
+      <AmbientGlow position="split" className="opacity-55 md:opacity-50" />
 
       <div className="container max-w-7xl mx-auto px-4 relative z-10">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-col gap-8 md:gap-12"
-        >
-          {/* Section Header */}
-          <motion.div variants={fadeInUp} className="flex flex-col gap-4 max-w-3xl">
+        <div className="flex flex-col gap-8 md:gap-12">
+          <Reveal className="flex flex-col gap-4 max-w-3xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight">
               {t.rich("title", {
                 italic: (chunks) => <span className="text-foreground">{chunks}</span>
@@ -47,22 +40,21 @@ export function Faq() {
             <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed">
               {t("subtitle")}
             </p>
-          </motion.div>
+          </Reveal>
 
-          {/* FAQ Accordion List */}
-          <motion.div variants={fadeInUp} className="flex flex-col gap-3.5 w-full">
+          <Reveal delay={75} className="flex flex-col gap-3.5 w-full">
             {items.map((item, index) => {
               const isOpen = openIndex === index
 
               return (
                 <div
                   key={index}
-                  className="rounded-3xl border border-border/60 bg-card/50 backdrop-blur-xl overflow-hidden transition-all shadow-sm hover:border-foreground/30"
+                  className="rounded-3xl border border-border/60 bg-card overflow-hidden transition-colors shadow-sm hover:border-foreground/30"
                 >
                   <button
                     type="button"
                     onClick={() => toggle(index)}
-                    className="w-full p-6 sm:p-7 flex items-center justify-between gap-6 text-left rtl:text-right hover:bg-muted/40 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full p-6 sm:p-7 flex items-center justify-between gap-6 text-left rtl:text-right hover:bg-muted/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span className="text-base sm:text-lg font-medium text-foreground tracking-tight">
@@ -77,25 +69,24 @@ export function Faq() {
                     </div>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                      >
-                        <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-2 text-sm sm:text-base text-muted-foreground font-light leading-relaxed border-t border-border/40">
-                          {item.a}
-                        </div>
-                      </motion.div>
+                  <div
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                     )}
-                  </AnimatePresence>
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-2 text-sm sm:text-base text-muted-foreground font-light leading-relaxed border-t border-border/40">
+                        {item.a}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )
             })}
-          </motion.div>
-        </motion.div>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

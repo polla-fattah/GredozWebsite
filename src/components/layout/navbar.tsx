@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
+import { getBrandLogo } from "@/lib/logo";
 import { ThemeToggle } from "../ThemeToggle";
 import { LanguageSwitcher } from "../LanguageSwitcher";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,6 +13,7 @@ import { Menu } from "lucide-react";
 import {
   Drawer,
   DrawerContent,
+  DrawerDescription,
   DrawerTrigger,
   DrawerTitle,
   DrawerClose,
@@ -21,31 +24,23 @@ export function Navbar() {
   const pathname = usePathname();
   const locale = useLocale();
 
-  const lightLogo =
-    locale === "ar"
-      ? "/logo/light-mode-ar.png"
-      : locale === "ku"
-      ? "/logo/light-mode-ku.png"
-      : "/logo/light-mode.png";
-
-  const darkLogo =
-    locale === "ar"
-      ? "/logo/dark-mode-ar.png"
-      : locale === "ku"
-      ? "/logo/dark-mode-ku.png"
-      : "/logo/dark-mode.png";
+  const lightLogo = getBrandLogo(locale, "light");
+  const darkLogo = getBrandLogo(locale, "dark");
   const [isScrolled, setIsScrolled] = useState(false);
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+    const updateScrollState = () => {
+      const next = window.scrollY > 10;
+      if (scrolledRef.current !== next) {
+        scrolledRef.current = next;
+        setIsScrolled(next);
+      }
     };
 
-    // Check initial scroll position
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
   }, []);
 
   const isActive = (path: string) => {
@@ -57,40 +52,40 @@ export function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Smooth gradient blur background */}
       <div
+        aria-hidden="true"
         className={cn(
-          "absolute top-0 left-0 right-0 z-[-1] pointer-events-none transition-all duration-500",
-          isScrolled
-            ? "h-32 bg-background/20 backdrop-blur-xl"
-            : "h-28 bg-transparent backdrop-blur-md",
+          "pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background/90 via-background/55 to-transparent transition-opacity duration-300 ease-out",
+          isScrolled ? "opacity-100 backdrop-blur-md" : "opacity-0",
         )}
         style={{
           maskImage:
-            "linear-gradient(to bottom, black 0%, black 25%, transparent 100%)",
+            "linear-gradient(to bottom, black 0%, black 28%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0.24) 78%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, black 0%, black 25%, transparent 100%)",
+            "linear-gradient(to bottom, black 0%, black 28%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0.24) 78%, transparent 100%)",
         }}
       />
-      <Drawer>
-        <div className="container flex h-16 max-w-7xl mx-auto items-center justify-between px-4 md:px-6">
-          {/* Logo */}
-          <div className="flex items-center gap-4 md:gap-2 drop-shadow-sm">
+      <Drawer shouldScaleBackground={false}>
+        <div className="container relative z-10 flex h-16 max-w-7xl mx-auto items-center justify-between px-4 md:px-6">
+          <div className="flex items-center gap-4 md:gap-2">
             <Link href="/" className="flex items-center">
-              <img
-                src={lightLogo}
+              <Image
+                src={lightLogo.src}
                 alt="Gredoz Logo"
-                width={140}
-                height={32}
-                fetchPriority="high"
+                width={lightLogo.width}
+                height={lightLogo.height}
+                unoptimized
+                loading="lazy"
                 decoding="async"
                 className="block dark:hidden h-8 w-auto hover:opacity-80 transition-opacity"
               />
-              <img
-                src={darkLogo}
+              <Image
+                src={darkLogo.src}
                 alt="Gredoz Logo"
-                width={140}
-                height={32}
+                width={darkLogo.width}
+                height={darkLogo.height}
+                unoptimized
+                loading="eager"
                 fetchPriority="high"
                 decoding="async"
                 className="hidden dark:block h-8 w-auto hover:opacity-80 transition-opacity"
@@ -99,7 +94,7 @@ export function Navbar() {
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex flex-1 items-center justify-center gap-8 text-[13px] tracking-wide uppercase font-semibold drop-shadow-sm">
+          <nav className="hidden md:flex flex-1 items-center justify-center gap-8 text-[13px] tracking-wide uppercase font-semibold">
             <Link
               href="/"
               className={cn(
@@ -141,7 +136,7 @@ export function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-1 md:gap-2 drop-shadow-sm">
+          <div className="flex items-center gap-1 md:gap-2">
             <ThemeToggle />
             <LanguageSwitcher />
             <DrawerTrigger
@@ -168,6 +163,9 @@ export function Navbar() {
         <DrawerContent>
           <div className="px-6 pb-8 pt-4">
             <DrawerTitle className="sr-only">Navigation Menu</DrawerTitle>
+            <DrawerDescription className="sr-only">
+              Site navigation links
+            </DrawerDescription>
             <nav className="flex flex-col gap-6 mt-4">
               <DrawerClose asChild>
                 <Link

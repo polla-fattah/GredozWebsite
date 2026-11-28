@@ -1,20 +1,19 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
-import { fadeInUp, staggerContainer } from "@/lib/animations"
 import { Link } from "@/i18n/routing"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { TechGrid , AmbientGlow } from "@/components/ui/background-patterns"
-import { 
-  Users2, 
-  Workflow, 
-  RefreshCcw, 
-  Check, 
-  Shield, 
-  Lock, 
-  Server, 
+import { TechGrid, AmbientGlow } from "@/components/ui/background-patterns"
+import { Reveal } from "@/components/ui/reveal"
+import {
+  Users2,
+  Workflow,
+  RefreshCcw,
+  Check,
+  Shield,
+  Lock,
+  Server,
   FileCheck,
   ArrowRight
 } from "lucide-react"
@@ -96,18 +95,11 @@ export function EngagementModels() {
   return (
     <section id="engagement" className="relative py-14 md:py-20 bg-foreground text-background overflow-hidden">
       <TechGrid variant="dark" mask="faded" />
-      <AmbientGlow position="top-left" className="opacity-35 md:opacity-30" />
+      <AmbientGlow position="top-left" className="opacity-55 md:opacity-50" />
 
       <div className="container max-w-7xl mx-auto px-4 relative z-10">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-col gap-8 md:gap-12"
-        >
-          {/* Section Header */}
-          <motion.div variants={fadeInUp} className="flex flex-col gap-4 max-w-3xl">
+        <div className="flex flex-col gap-8 md:gap-12">
+          <Reveal className="flex flex-col gap-4 max-w-3xl">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight">
               {t.rich("title", {
                 italic: (chunks) => <span>{chunks}</span>
@@ -116,22 +108,20 @@ export function EngagementModels() {
             <p className="text-background/80 text-base md:text-lg font-light leading-relaxed">
               {t("subtitle")}
             </p>
-          </motion.div>
+          </Reveal>
 
-          {/* Models Grid */}
           <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
             {models.map((model, i) => (
-              <motion.div
+              <Reveal
                 key={i}
-                variants={fadeInUp}
+                delay={i * 75}
                 className={cn(
-                  "relative flex flex-col justify-between p-6 sm:p-8 md:p-10 rounded-3xl border transition-all shadow-none group backdrop-blur-xl",
+                  "relative flex flex-col justify-between p-6 sm:p-8 md:p-10 rounded-3xl border transition-colors shadow-none group",
                   model.highlight
                     ? "border-background/30 bg-background/10"
-                    : "border-background/10 bg-background/5 hover:border-background/30 hover:bg-background/10"
+                    : "border-background/15 bg-background/[0.06] hover:border-background/30 hover:bg-background/10"
                 )}
               >
-
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center justify-between">
                     <div className="p-3 rounded-2xl bg-background/10 border border-background/10">
@@ -151,7 +141,6 @@ export function EngagementModels() {
                     </p>
                   </div>
 
-                  {/* Feature Checklist */}
                   <div className="space-y-3 pt-4 border-t border-background/10">
                     {model.features.map((feat, fi) => (
                       <div key={fi} className="flex items-start gap-3 text-xs sm:text-sm text-background/90 font-light">
@@ -167,7 +156,7 @@ export function EngagementModels() {
                     href={model.href}
                     className={cn(
                       buttonVariants({ size: "default" }),
-                      "w-full rounded-full text-xs sm:text-sm font-semibold justify-center transition-all gap-2 px-4 py-3 h-auto sm:h-11 text-center whitespace-normal shrink-0",
+                      "w-full rounded-full text-xs sm:text-sm font-semibold justify-center transition-colors gap-2 px-4 py-3 h-auto sm:h-11 text-center whitespace-normal shrink-0",
                       model.highlight
                         ? "bg-background text-foreground hover:bg-background/90"
                         : "bg-background/10 text-background hover:bg-background hover:text-foreground"
@@ -177,15 +166,11 @@ export function EngagementModels() {
                     <ArrowRight className="w-4 h-4 rtl:rotate-180 shrink-0" />
                   </Link>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
 
-          {/* Enterprise Guarantees Strip */}
-          <motion.div
-            variants={fadeInUp}
-            className="rounded-3xl border border-background/10 bg-background/5 p-6 sm:p-8 md:p-10 shadow-none"
-          >
+          <Reveal className="rounded-3xl border border-background/15 bg-background/[0.06] p-6 sm:p-8 md:p-10 shadow-none">
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
               {guarantees.map((item, gi) => (
                 <div key={gi} className="flex flex-col gap-2">
@@ -201,8 +186,8 @@ export function EngagementModels() {
                 </div>
               ))}
             </div>
-          </motion.div>
-        </motion.div>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

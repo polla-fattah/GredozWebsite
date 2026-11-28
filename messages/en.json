@@ -36,9 +36,6 @@
     "explore": "See our services",
     "contact": "Talk to us"
   },
-  "Partners": {
-    "trusted": "Trusted by innovative companies worldwide"
-  },
   "About": {
     "title": "Every business has its knot. <italic>Here is how we untie it.</italic>",
     "description": "Gredoz integrates custom software engineering, physical IT hardware setup, and data intelligence. We start from your actual operational bottlenecks, delivering dependable systems that your team can run on every single day.",
@@ -87,49 +84,6 @@
     "explore": "EXPLORE ALL SERVICES",
     "subtitle": "Three integrated disciplines built to solve complex business operations.",
     "viewDetails": "Learn more"
-  },
-  "Projects": {
-    "title": "Gredoz <italic>Projects</italic>",
-    "subtitle": "A showcase of high-impact web applications, enterprise systems, and scalable digital products engineered for modern businesses.",
-    "p1_title": "Financial Management System",
-    "p1_badge": "WEB APP",
-    "p1_date": "OCT 2026",
-    "p1_excerpt": "A comprehensive financial dashboard featuring real-time data visualization and automated reporting.",
-    "p2_title": "E-Commerce Dashboard",
-    "p2_badge": "WEB APP",
-    "p2_date": "FEB 2026",
-    "p2_excerpt": "A centralized analytics hub integrating multiple e-commerce storefronts into one management dashboard.",
-    "p3_title": "Enterprise Logistics & Fleet Portal",
-    "p3_badge": "MOBILE & CLOUD",
-    "p3_date": "NOV 2026",
-    "p3_excerpt": "Real-time dispatch tracking, route optimization, and telemetry monitoring for commercial vehicle fleets.",
-    "p4_title": "Healthcare Telemedicine Platform",
-    "p4_badge": "HEALTH TECH",
-    "p4_date": "DEC 2026",
-    "p4_excerpt": "HIPAA-compliant video consultations, automated prescription workflows, and secure electronic health records.",
-    "explore": "EXPLORE ALL PROJECTS",
-    "exploreService": "View Service Architecture",
-    "p1_service": "Custom Enterprise Software & ERP",
-    "p2_service": "High-Performance Web Platforms",
-    "p3_service": "Native & Cross-Platform Mobile Apps",
-    "p4_service": "Cloud Infrastructure & DevOps",
-    "servicesBannerTitle": "How We Engineer Our Digital Solutions",
-    "servicesBannerDesc": "Discover our specialized software disciplines across custom ERP platforms, high-performance web applications, mobile engineering, and cloud DevOps."
-  },
-  "Testimonials": {
-    "title": "Our Client <italic>Reviews</italic>",
-    "review": "Gredoz transformed our outdated website into a modern, responsive platform. Their attention to detail and ability to understand our vision made the entire process smooth and hassle-free.",
-    "author": "Michael Johnson",
-    "role": "Marketing Manager at GlobalTech Solutions."
-  },
-  "Blog": {
-    "title": "Gredoz <italic>Blogs</italic>",
-    "b1_badge": "APP DESIGN",
-    "b1_date": "JUN 2026",
-    "b1_title": "The Future of Web UX: Trends That Will Shape 2027",
-    "b2_badge": "APP DESIGN",
-    "b2_date": "JUL 2026",
-    "b2_title": "The Future of Web UX: Trends That Will Shape 2027"
   },
   "Team": {
     "title": "Meet The <italic>Team</italic>",
@@ -196,117 +150,6 @@
     "title": "Have a problem that <italic>won't untie?</italic>",
     "subtitle": "Tell us about it. We'll reply within one working day.",
     "button": "Talk to us"
-  },
-  "ProjectDetails": {
-    "not_found": "Project not found.",
-    "financial-management": {
-      "title": "Financial Management System",
-      "badge": "WEB APP",
-      "date": "OCT 2026",
-      "client": "FinTech Corp",
-      "industry": "Finance",
-      "duration": "6 Months",
-      "challenge": "The client relied on a legacy, on-premise system that was slow, prone to errors, and lacked real-time reporting capabilities. They needed a secure, modern, and cloud-native solution to streamline their financial operations and scale with their growing user base.",
-      "solution": "We designed and developed a comprehensive financial dashboard featuring real-time data visualization, automated reporting, and secure role-based access controls. The architecture leveraged Next.js for the frontend and a scalable microservices backend.",
-      "results": "The new system reduced data processing time by 40%, eliminated manual reporting errors, and provided executives with immediate insights into financial health.",
-      "services": [
-        "UX/UI Design",
-        "Frontend Development",
-        "Backend Engineering"
-      ],
-      "technologies": [
-        "Next.js",
-        "TypeScript",
-        "Node.js",
-        "PostgreSQL"
-      ]
-    },
-    "ecommerce-dashboard": {
-      "title": "E-Commerce Dashboard",
-      "badge": "WEB APP",
-      "date": "FEB 2026",
-      "client": "Global Retailers",
-      "industry": "Retail & E-Commerce",
-      "duration": "4 Months",
-      "challenge": "Managing inventory, tracking orders, and analyzing sales across multiple storefronts was a manual, disjointed process. The client required a centralized hub to monitor their entire e-commerce ecosystem in real time.",
-      "solution": "We built a customized analytics and management dashboard that integrated seamlessly with their existing Shopify and WooCommerce stores. It featured advanced filtering, sales forecasting algorithms, and intuitive charts.",
-      "results": "The centralized dashboard improved inventory turnover by 25% and saved the operations team over 15 hours a week in manual tracking.",
-      "services": [
-        "Product Strategy",
-        "Web Development",
-        "Data Integration"
-      ],
-      "technologies": [
-        "React",
-        "Tailwind CSS",
-        "GraphQL",
-        "AWS"
-      ]
-    },
-    "enterprise-logistics": {
-      "title": "Enterprise Logistics & Fleet Portal",
-      "badge": "MOBILE & CLOUD",
-      "date": "NOV 2026",
-      "client": "Atlas Global Freight",
-      "industry": "Logistics & Supply Chain",
-      "duration": "5 Months",
-      "challenge": "Dispatch operators struggled with fragmented legacy tracking tools, lack of live telemetry, and unpredictable delivery ETAs, leading to higher fuel overheads and delivery delays across over 500 regional freight vehicles.",
-      "solution": "We engineered a cross-platform mobile driver application paired with a centralized cloud dispatch control center. Features include real-time GPS telemetry, automated dynamic route calculation, and automated client shipment status alerts.",
-      "results": "Decreased fleet fuel consumption by 18%, lowered average delivery route delays by 35%, and provided full operational transparency to supply chain managers.",
-      "services": [
-        "Mobile App Development",
-        "Cloud Architecture",
-        "IoT & Telemetry Integration"
-      ],
-      "technologies": [
-        "React Native",
-        "TypeScript",
-        "Node.js",
-        "Redis",
-        "PostgreSQL",
-        "AWS"
-      ]
-    },
-    "healthcare-platform": {
-      "title": "Healthcare Telemedicine Platform",
-      "badge": "HEALTH TECH",
-      "date": "DEC 2026",
-      "client": "CuraHealth Network",
-      "industry": "Healthcare & MedTech",
-      "duration": "7 Months",
-      "challenge": "Patients faced long hospital waiting times for routine consultations, while practitioners needed a HIPAA-compliant virtual consultation tool connected seamlessly to electronic medical records without cumbersome installations.",
-      "solution": "We built an end-to-end telemedicine web and mobile ecosystem featuring encrypted WebRTC video visits, automated appointment scheduling, digital e-prescriptions, and secure FHIR-compliant electronic health record synchronization.",
-      "results": "Handled over 12,000 monthly virtual patient visits with a 99.98% platform uptime, reducing clinic in-person congestion by 45%.",
-      "services": [
-        "Product Engineering",
-        "HIPAA Compliance & Security",
-        "WebRTC Video Infrastructure"
-      ],
-      "technologies": [
-        "Next.js",
-        "WebRTC",
-        "Tailwind CSS",
-        "Go",
-        "PostgreSQL",
-        "Docker"
-      ]
-    },
-    "labels": {
-      "client": "Client",
-      "industry": "Industry",
-      "timeline": "Timeline",
-      "challenge": "The Challenge",
-      "solution": "The Solution",
-      "results": "The Results",
-      "back": "Back to Home",
-      "services": "Services",
-      "technologies": "Technologies",
-      "launchProject": "Launch Project",
-      "relatedService": "Engineering Architecture",
-      "architectureTitle": "Built with our Enterprise Software & Cloud Disciplines",
-      "architectureDesc": "This system was engineered adhering to our zero-trust security standards, modular microservices architecture, and comprehensive CI/CD pipelines.",
-      "exploreServices": "EXPLORE SERVICES ARCHITECTURE"
-    }
   },
   "TeamDetails": {
     "not_found": "Team member not found.",
@@ -879,12 +722,6 @@
       "subtitle": "Schedule a discovery session to explore technical requirements, hardware procurement, timelines, and execution strategies.",
       "button": "START A CONVERSATION"
     }
-  },
-  "ProjectsPage": {
-    "heroTitle": "Our <italic>Work</italic>",
-    "heroSubtitle": "A showcase of high-impact web applications, enterprise systems, and scalable digital products engineered for modern businesses.",
-    "exploreServices": "EXPLORE SERVICES",
-    "startProject": "START A PROJECT"
   },
   "TeamPage": {
     "badge": "ENGINEERING & LEADERSHIP",

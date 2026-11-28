@@ -1,9 +1,8 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
-import { fadeInUp, staggerContainer } from "@/lib/animations"
 import { TechGrid, AmbientGlow } from "@/components/ui/background-patterns"
+import { Reveal } from "@/components/ui/reveal"
 import { Link } from "@/i18n/routing"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -39,18 +38,11 @@ export function Services() {
   return (
     <section id="services" className="relative py-14 md:py-20 bg-background overflow-hidden border-t border-border/40">
       <TechGrid mask="faded" />
-      <AmbientGlow position="top-right" className="opacity-45 md:opacity-40" />
+      <AmbientGlow position="top-right" className="opacity-65 md:opacity-60" />
       <div className="container max-w-7xl mx-auto px-4 relative z-10">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-col gap-8 md:gap-12"
-        >
-          {/* Header */}
+        <div className="flex flex-col gap-8 md:gap-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <motion.div variants={fadeInUp} className="flex flex-col gap-4 max-w-2xl">
+            <Reveal className="flex flex-col gap-4 max-w-2xl">
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight">
                 {t.rich("title", {
                   italic: (chunks) => <span className="text-foreground">{chunks}</span>
@@ -59,8 +51,8 @@ export function Services() {
               <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed">
                 {t("subtitle")}
               </p>
-            </motion.div>
-            <motion.div variants={fadeInUp} className="shrink-0">
+            </Reveal>
+            <Reveal delay={80} className="shrink-0">
               <Link
                 href="/services"
                 className={cn(
@@ -71,19 +63,15 @@ export function Services() {
                 <span>{t("explore")}</span>
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
-            </motion.div>
+            </Reveal>
           </div>
 
-          {/* Three Columns Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
             {services.map((service, index) => (
-              <motion.div 
-                key={index}
-                variants={fadeInUp}
-              >
+              <Reveal key={index} delay={index * 75} className="h-full">
                 <Link
                   href={service.href}
-                  className="group flex flex-col justify-between p-8 rounded-3xl border border-border/60 bg-card/50 backdrop-blur-xl hover:border-foreground/30 hover:bg-card/80 transition-all shadow-sm h-full block"
+                  className="group flex flex-col justify-between p-8 rounded-3xl border border-border/60 bg-card hover:border-foreground/30 hover:bg-accent/40 transition-colors shadow-sm h-full"
                 >
                   <div className="flex flex-col gap-6">
                     <div className="flex items-center justify-between">
@@ -109,10 +97,10 @@ export function Services() {
                     <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                   </div>
                 </Link>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

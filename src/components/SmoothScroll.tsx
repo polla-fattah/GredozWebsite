@@ -26,15 +26,19 @@ function findHashTarget(hash: string): HTMLElement | null {
 }
 
 /**
- * Lenis smooth wheel wrapper with tab-visibility pause, reduced-motion respect, and safe hash navigation.
+ * Lenis smooth wheel wrapper with tab-visibility pause, reduced-motion respect, and hash navigation.
  */
-export function SmoothScroll({ children }: SmoothScrollProps) {
+function SmoothScroll({ children }: SmoothScrollProps) {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouchDevice =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(hover: none)").matches;
+
+    if (prefersReducedMotion || isTouchDevice) {
       return;
     }
 
@@ -112,7 +116,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         if (!element) return;
 
         if (lenisRef.current) {
-          lenisRef.current.scrollTo(element, { offset: -90, duration: 0.9 });
+          lenisRef.current.scrollTo(element, { offset: -80, duration: 0.8 });
         } else {
           const reduced = window.matchMedia(
             "(prefers-reduced-motion: reduce)",
@@ -122,15 +126,11 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
             block: "start",
           });
         }
-      }, 100);
+      }, 80);
     };
 
     if (window.location.hash) {
       handleScrollToHash(window.location.hash);
-    } else if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
     }
 
     const onHashChange = () => {

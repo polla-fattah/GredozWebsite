@@ -1,152 +1,88 @@
-"use client"
-
-import { useTranslations } from "next-intl"
 import Image from "next/image"
+import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/routing"
-import { buttonVariants } from "@/components/ui/button"
-import { Reveal } from "@/components/ui/reveal"
-import { cn } from "@/lib/utils"
-import { ArrowRight, Github } from "lucide-react"
+import { Section, SectionHeader } from "@/components/ui/section"
+import { brandRich } from "@/lib/rich-text"
+import { ArrowRight } from "lucide-react"
 import { TEAM_MEMBERS_DATA } from "@/lib/team-data"
 
 interface TeamProps {
   showHeader?: boolean
-  withGradient?: boolean
-  immediateReveal?: boolean
-  className?: string
 }
 
-export function Team({
-  showHeader = true,
-  immediateReveal = false,
-  className
-}: TeamProps) {
-  const t = useTranslations("Team")
+export async function Team({ showHeader = true }: TeamProps) {
+  const t = await getTranslations("Team")
+  const Heading = showHeader ? "h3" : "h2"
+
+  const grid = (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 w-full items-stretch">
+      {TEAM_MEMBERS_DATA.map((member) => {
+        const shortKey = member.slug.split("_")[0]
+        return (
+          <Link key={member.slug} href={`/team/${member.slug}`} className="block h-full group">
+            <article className="h-full rounded-xl border border-border bg-card p-4 sm:p-5 flex items-center justify-between gap-3.5 transition-colors duration-150 hover:border-brand/50">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="size-12 rounded-lg bg-surface border border-border flex items-center justify-center p-2.5 shrink-0">
+                  <Image
+                    src={member.image}
+                    alt={t(`members.${shortKey}.name`)}
+                    width={40}
+                    height={40}
+                    sizes="48px"
+                    className="object-contain max-h-full max-w-full"
+                  />
+                </div>
+
+                <div className="min-w-0 space-y-0.5">
+                  <Heading className="text-lg font-medium tracking-tight text-foreground group-hover:text-brand transition-colors truncate">
+                    {t(`members.${shortKey}.name`)}
+                  </Heading>
+                  <p className="text-sm text-muted-foreground truncate">
+                    {t(`members.${shortKey}.role`)}
+                  </p>
+                </div>
+              </div>
+
+              <ArrowRight
+                aria-hidden="true"
+                className="w-4 h-4 text-muted-foreground opacity-60 group-hover:opacity-100 group-hover:text-brand group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-all shrink-0"
+              />
+            </article>
+          </Link>
+        )
+      })}
+    </div>
+  )
+
+  if (!showHeader) {
+    return (
+      <div id="team" className="w-full scroll-mt-24">
+        {grid}
+      </div>
+    )
+  }
 
   return (
-    <section
-      id="team"
-      className={cn(
-        "relative overflow-hidden",
-        showHeader ? "py-12 md:py-16 bg-background border-t border-border/40" : "py-0 bg-transparent border-t-0",
-        className
-      )}
-    >
-      <div className={cn(showHeader ? "container max-w-7xl mx-auto px-4" : "w-full", "relative z-10")}>
-        <div className="flex flex-col gap-8 md:gap-12">
-          {showHeader && (
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8">
-              <Reveal className="flex flex-col gap-4 max-w-3xl">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight">
-                  {t.rich("title", {
-                    italic: (chunks) => <span className="text-foreground">{chunks}</span>,
-                  })}
-                </h2>
-
-                <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed">
-                  {t("subtitle")}
-                </p>
-              </Reveal>
-
-              <Reveal delay={80} className="shrink-0">
-                <Link
-                  href="/team"
-                  className={cn(
-                    buttonVariants({ variant: "outline" }),
-                    "rounded-full px-8 text-sm h-12 w-full sm:w-auto tracking-widest font-semibold border-border/40 hover:bg-foreground hover:text-background transition-colors gap-2 justify-center"
-                  )}
-                >
-                  <span>{t("explore")}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                </Link>
-              </Reveal>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full items-stretch">
-            {TEAM_MEMBERS_DATA.map((member, index) => {
-              const shortKey = member.slug.split("_")[0]
-              const cardContent = (
-                <Link
-                  href={`/team/${member.slug}`}
-                  className="block h-full group"
-                >
-                  <div className="relative h-full rounded-3xl border border-border/60 bg-card p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200 hover:border-foreground/30 hover:bg-accent/30 hover:shadow-sm overflow-hidden">
-                    <div className="flex flex-col gap-5">
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-muted/60 dark:bg-muted/30 border border-border/60 flex items-center justify-center p-2.5 shrink-0 group-hover:scale-105 group-hover:border-foreground/30 transition-transform duration-300">
-                          <Image
-                            src={member.image}
-                            alt={t(`members.${shortKey}.name`)}
-                            width={52}
-                            height={52}
-                            sizes="64px"
-                            className="object-contain max-h-full max-w-full drop-shadow-xs"
-                          />
-                        </div>
-
-                        {member.github && (
-                          <span
-                            aria-label={`${t(`members.${shortKey}.name`)} GitHub`}
-                            className="p-2 rounded-full border border-border/40 bg-muted/40 text-muted-foreground hover:text-foreground transition-colors shrink-0"
-                          >
-                            <Github className="w-4 h-4" />
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex flex-col gap-1.5">
-                        <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
-                          {t(`members.${shortKey}.role`)}
-                        </span>
-                        <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-foreground group-hover:text-foreground/90 transition-colors">
-                          {t(`members.${shortKey}.name`)}
-                        </h3>
-                        <p className="text-xs font-mono text-muted-foreground/80 tracking-wide line-clamp-1">
-                          {t(`members.${shortKey}.specialty`)}
-                        </p>
-                      </div>
-
-                      <div className="text-sm text-muted-foreground font-light leading-relaxed">
-                        <p className="line-clamp-3">
-                          {t(`members.${shortKey}.bio`)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-4 mt-6 border-t border-border/40 flex items-center justify-between">
-                      <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors font-medium">
-                        {t("viewProfile")}
-                      </span>
-                      <div className="w-8 h-8 rounded-full border border-border/60 bg-muted/40 text-muted-foreground group-hover:bg-foreground group-hover:text-background group-hover:border-foreground flex items-center justify-center transition-colors duration-200">
-                        <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              )
-
-              if (immediateReveal) {
-                return (
-                  <div key={member.slug} className="h-full">
-                    {cardContent}
-                  </div>
-                )
-              }
-
-              return (
-                <Reveal
-                  key={member.slug}
-                  delay={(index % 3) * 70}
-                  className="h-full"
-                >
-                  {cardContent}
-                </Reveal>
-              )
-            })}
-          </div>
-        </div>
+    <Section id="team" surface="default" className="scroll-mt-24">
+      <div className="flex flex-col gap-14 md:gap-16">
+        <SectionHeader
+          title={t.rich("title", brandRich)}
+          description={t("subtitle")}
+          action={
+            <Link
+              href="/team"
+              className="group inline-flex items-center gap-2 min-h-11 md:min-h-0 text-sm font-medium text-foreground hover:text-brand transition-colors"
+            >
+              <span>{t("explore")}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+              />
+            </Link>
+          }
+        />
+        {grid}
       </div>
-    </section>
+    </Section>
   )
 }

@@ -1,10 +1,8 @@
 {
   "Navbar": {
-    "projects": "المشاريع",
     "about": "معلومات عنا",
     "services": "خدماتنا",
     "team": "فريقنا",
-    "blog": "المدونة",
     "getStarted": "ابدأ الآن",
     "home": "الرئيسية"
   },
@@ -445,9 +443,9 @@
       "fullName": "الاسم",
       "fullNamePlaceholder": "اسمك الكامل",
       "emailOrPhone": "البريد الإلكتروني أو الهاتف",
-      "emailOrPhonePlaceholder": "name@company.com أو +964 750 000 0000",
+      "emailOrPhonePlaceholder": "name@mail.com / 0750…",
       "company": "الشركة",
-      "companyPlaceholder": "اسم الشركة أو المؤسسة (اختياري)",
+      "companyPlaceholder": "اسم الشركة (اختياري)",
       "service": "الخدمة المطلوبة",
       "services": {
         "software": "البرمجيات",
@@ -458,10 +456,11 @@
       "message": "الرسالة",
       "messagePlaceholder": "صِف العقدة في عملك، أدواتك الحالية، وما تأمل في تحقيقه...",
       "submit": "إرسال الرسالة",
-      "submitting": "جارٍ الإرسال...",
+      "submitting": "جارٍ الإرسال…",
       "successTitle": "شكراً لك.",
       "successDesc": "لقد استلمنا رسالتك وسنقوم بالرد عليك خلال يوم عمل واحد.",
-      "sendAnother": "إرسال رسالة أخرى"
+      "sendAnother": "إرسال رسالة أخرى",
+      "submitError": "تعذر الإرسال حالياً. يمكنك التواصل معنا مباشرة:"
     },
     "errors": {
       "nameRequired": "يرجى إدخال اسمك.",
@@ -477,7 +476,7 @@
       "locationNote": "زيارات ميدانية واستشارات مباشرة في كوردستان والعراق.",
       "emailTitle": "البريد الإلكتروني",
       "emailAddress": "info@gredoz.krd",
-      "phoneTitle": "الهاتف / واتساب",
+      "phoneTitle": "الهاتف",
       "phone1": "+964 787 440 1600",
       "phone1Raw": "+9647874401600",
       "phone2": "+964 750 770 0409",
@@ -498,7 +497,9 @@
       "guaranteeDesc": "نراجع رسالتك ونرد خلال يوم عمل واحد.",
       "callAction": "اتصال",
       "whatsappAction": "واتساب",
-      "phoneSubtitle": "اتصال هاتفي مباشر أو محادثة فورية عبر واتساب"
+      "copyAction": "نسخ الرقم",
+      "copiedAction": "تم النسخ",
+      "phoneSubtitle": "اضغط على الرقم للنسخ أو الاتصال أو المراسلة"
     },
     "process": {
       "title": "كيف نتعامل مع <italic>طلبك</italic>",

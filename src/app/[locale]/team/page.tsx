@@ -1,26 +1,47 @@
-import { NextIntlClientProvider } from "next-intl"
-import { getMessages, setRequestLocale } from "next-intl/server"
-import { pickMessages } from "@/i18n/pick"
-import { TeamPageClient } from "./_team-page-client"
+import type { Metadata } from "next"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { PageHero } from "@/components/ui/page-hero"
+import { Section } from "@/components/ui/section"
+import { Team } from "@/components/sections/Team"
+import { brandRich } from "@/lib/rich-text"
+import { buildPageMetadata } from "@/lib/seo"
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations({ locale, namespace: "Metadata.Team" })
+
+  return buildPageMetadata({
+    locale,
+    path: "/team",
+    title: t("title"),
+    description: t("description"),
+  })
+}
 
 export default async function TeamPage({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-  const messages = await getMessages() as Record<string, unknown>;
-  const teamMessages = {
-    ...pickMessages(messages, ["TeamPage", "Team"]),
-    AboutPage: {
-      cta: ((messages.AboutPage as { cta?: Record<string, unknown> } | undefined)?.cta) ?? {},
-    },
-  };
+  const { locale } = await params
+  setRequestLocale(locale)
+  const tPage = await getTranslations("TeamPage")
 
   return (
-    <NextIntlClientProvider locale={locale} messages={teamMessages}>
-      <TeamPageClient />
-    </NextIntlClientProvider>
+    <div className="flex flex-col">
+      <PageHero
+        title={tPage.rich("heroTitle", brandRich)}
+        subtitle={tPage("heroSubtitle")}
+      />
+
+      <Section surface="default">
+        <Team showHeader={false} />
+      </Section>
+    </div>
   )
 }

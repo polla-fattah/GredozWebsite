@@ -1,107 +1,89 @@
-"use client"
-
-import { useTranslations } from "next-intl"
-import { TechGrid, AmbientGlow } from "@/components/ui/background-patterns"
-import { Reveal } from "@/components/ui/reveal"
+import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/routing"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import { ArrowRight, Code2, Server, Database } from "lucide-react"
+import { Section, SectionHeader } from "@/components/ui/section"
+import { brandRich } from "@/lib/rich-text"
+import { Code2, Cpu, Database, ArrowRight } from "lucide-react"
 
-export function Services() {
-  const t = useTranslations("Services")
+export async function Services() {
+  const t = await getTranslations("Services")
 
-  const services = [
+  const pillars = [
     {
-      num: "01",
+      id: "software",
       title: t("s1_title"),
-      desc: t("s1_desc"),
-      href: "/services#software",
-      icon: <Code2 className="w-6 h-6 text-foreground stroke-[1.5]" />
+      description: t("s1_desc"),
+      icon: Code2,
     },
     {
-      num: "02",
+      id: "hardware",
       title: t("s2_title"),
-      desc: t("s2_desc"),
-      href: "/services#hardware",
-      icon: <Server className="w-6 h-6 text-foreground stroke-[1.5]" />
+      description: t("s2_desc"),
+      icon: Cpu,
     },
     {
-      num: "03",
+      id: "data",
       title: t("s3_title"),
-      desc: t("s3_desc"),
-      href: "/services#data",
-      icon: <Database className="w-6 h-6 text-foreground stroke-[1.5]" />
+      description: t("s3_desc"),
+      icon: Database,
     },
   ]
 
   return (
-    <section id="services" className="relative py-14 md:py-20 bg-background overflow-hidden border-t border-border/40">
-      <TechGrid mask="faded" />
-      <AmbientGlow position="top-right" className="opacity-65 md:opacity-60" />
-      <div className="container max-w-7xl mx-auto px-4 relative z-10">
-        <div className="flex flex-col gap-8 md:gap-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <Reveal className="flex flex-col gap-4 max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight">
-                {t.rich("title", {
-                  italic: (chunks) => <span className="text-foreground">{chunks}</span>
-                })}
-              </h2>
-              <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed">
-                {t("subtitle")}
-              </p>
-            </Reveal>
-            <Reveal delay={80} className="shrink-0">
-              <Link
-                href="/services"
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  "rounded-full px-7 text-xs sm:text-sm h-12 w-full sm:w-auto tracking-wider font-semibold border-border/60 hover:bg-foreground hover:text-background dark:hover:bg-foreground dark:hover:text-background transition-colors gap-2 justify-center"
-                )}
+    <Section id="services" surface="default" className="scroll-mt-24">
+      <div className="flex flex-col gap-14 md:gap-20">
+        <SectionHeader
+          title={t.rich("title", brandRich)}
+          description={t("subtitle")}
+          action={
+            <Link
+              href="/services"
+              className="group inline-flex items-center gap-2 min-h-11 md:min-h-0 text-sm font-medium text-foreground hover:text-brand transition-colors"
+            >
+              <span>{t("explore")}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+              />
+            </Link>
+          }
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon
+            return (
+              <div
+                key={pillar.id}
+                className="border-t border-border pt-8 flex flex-col justify-between gap-6"
               >
-                <span>{t("explore")}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-              </Link>
-            </Reveal>
-          </div>
+                <div className="space-y-3.5">
+                  <Icon
+                    aria-hidden="true"
+                    className="w-5 h-5 text-brand stroke-[1.75]"
+                  />
+                  <h3 className="text-2xl font-medium tracking-tight text-foreground">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-            {services.map((service, index) => (
-              <Reveal key={index} delay={index * 75} className="h-full">
                 <Link
-                  href={service.href}
-                  className="group flex flex-col justify-between p-8 rounded-3xl border border-border/60 bg-card hover:border-foreground/30 hover:bg-accent/40 transition-colors shadow-sm h-full"
+                  href={`/services#${pillar.id}`}
+                  className="group inline-flex items-center gap-2 min-h-11 md:min-h-0 text-sm font-medium text-foreground hover:text-brand transition-colors w-fit"
                 >
-                  <div className="flex flex-col gap-6">
-                    <div className="flex items-center justify-between">
-                      <div className="p-3 rounded-2xl bg-muted border border-border/40">
-                        {service.icon}
-                      </div>
-                      <span className="text-xs font-mono font-semibold text-muted-foreground tracking-wider bg-muted px-3 py-1.5 rounded-full">
-                        {service.num}
-                      </span>
-                    </div>
-
-                    <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground group-hover:text-foreground/90 transition-colors">
-                      {service.title}
-                    </h3>
-
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-light">
-                      {service.desc}
-                    </p>
-                  </div>
-
-                  <div className="pt-8 flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-foreground group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform">
-                    <span>{t("viewDetails")}</span>
-                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                  </div>
+                  <span>{t("viewDetails")}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                  />
                 </Link>
-              </Reveal>
-            ))}
-          </div>
+              </div>
+            )
+          })}
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

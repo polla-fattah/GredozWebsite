@@ -1,11 +1,9 @@
 {
   "Navbar": {
-    "projects": "Projects",
     "about": "About Us",
     "services": "Services",
     "team": "Team",
-    "blog": "Blog",
-    "getStarted": "LET'S TALK",
+    "getStarted": "Let's Talk",
     "home": "Home"
   },
   "Footer": {
@@ -445,9 +443,9 @@
       "fullName": "Name",
       "fullNamePlaceholder": "Your full name",
       "emailOrPhone": "Email or phone",
-      "emailOrPhonePlaceholder": "yourname@company.com or +964 750 000 0000",
+      "emailOrPhonePlaceholder": "name@mail.com / 0750…",
       "company": "Company",
-      "companyPlaceholder": "Company or organization name (Optional)",
+      "companyPlaceholder": "Company name (Optional)",
       "service": "Service needed",
       "services": {
         "software": "Software",
@@ -458,10 +456,11 @@
       "message": "Message",
       "messagePlaceholder": "Describe the knot in your business, current tools, and what you want to achieve...",
       "submit": "Send message",
-      "submitting": "Sending...",
+      "submitting": "Sending…",
       "successTitle": "Thanks.",
       "successDesc": "We've got it and will reply within one working day.",
-      "sendAnother": "Send another message"
+      "sendAnother": "Send another message",
+      "submitError": "Could not send right now. Please reach us directly:"
     },
     "errors": {
       "nameRequired": "Please enter your name.",
@@ -477,7 +476,7 @@
       "locationNote": "On-site visits and consultations across Kurdistan and Iraq.",
       "emailTitle": "Email",
       "emailAddress": "info@gredoz.krd",
-      "phoneTitle": "Phone / WhatsApp",
+      "phoneTitle": "Phone",
       "phone1": "+964 787 440 1600",
       "phone1Raw": "+9647874401600",
       "phone2": "+964 750 770 0409",
@@ -498,7 +497,9 @@
       "guaranteeDesc": "We review and reply within one working day.",
       "callAction": "Call",
       "whatsappAction": "WhatsApp",
-      "phoneSubtitle": "Direct call or instant WhatsApp chat"
+      "copyAction": "Copy number",
+      "copiedAction": "Copied",
+      "phoneSubtitle": "Tap a number to copy, call, or message"
     },
     "process": {
       "title": "How We Handle <italic>Your Request</italic>",

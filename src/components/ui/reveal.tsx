@@ -6,13 +6,12 @@ import { cn } from "@/lib/utils";
 interface RevealProps {
   children: ReactNode;
   className?: string;
-  delay?: number;
-  as?: "div" | "section" | "article";
+  as?: "div" | "section";
 }
 
-type RevealCallback = () => void;
+type RevealObserverHandler = (entry: IntersectionObserverEntry) => void;
 
-const callbacks = new WeakMap<Element, RevealCallback>();
+const handlers = new WeakMap<Element, RevealObserverHandler>();
 let sharedObserver: IntersectionObserver | null = null;
 
 function getSharedObserver(): IntersectionObserver | null {
@@ -21,33 +20,38 @@ function getSharedObserver(): IntersectionObserver | null {
   }
   if (!sharedObserver) {
     sharedObserver = new IntersectionObserver(
-      (entries, observer) => {
+      (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.intersectionRatio > 0) {
-            const cb = callbacks.get(entry.target);
-            if (cb) {
-              cb();
-              callbacks.delete(entry.target);
-            }
-            observer.unobserve(entry.target);
+          const handler = handlers.get(entry.target);
+          if (handler) {
+            handler(entry);
           }
         }
       },
-      { rootMargin: "0px 0px -40px 0px", threshold: 0.01 },
+      { rootMargin: "0px 0px -2% 0px", threshold: 0.01 },
     );
   }
   return sharedObserver;
 }
 
+function syncElementRevealState(el: HTMLElement) {
+  const rect = el.getBoundingClientRect();
+  const viewHeight = window.innerHeight || document.documentElement.clientHeight;
+  const isVisibleNow = rect.bottom > 0 && rect.top < viewHeight;
+
+  if (isVisibleNow) {
+    el.setAttribute("data-reveal-state", "in");
+  } else if (rect.top >= viewHeight) {
+    el.setAttribute("data-reveal-state", "out-below");
+  } else {
+    el.setAttribute("data-reveal-state", "out-above");
+  }
+}
+
 /**
- * Lightweight intersection-based opacity reveal without continuous scroll listeners or motion runtimes.
+ * Bidirectional viewport blur-fade wrapper that gently focuses sections in on entry and softens them on exit.
  */
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  as = "div",
-}: RevealProps) {
+export function Reveal({ children, className, as = "div" }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -57,27 +61,39 @@ export function Reveal({
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const rect = el.getBoundingClientRect();
-    const alreadyInView = rect.top <= window.innerHeight - 20;
 
-    if (prefersReducedMotion || alreadyInView) {
-      el.setAttribute("data-revealed", "true");
+    if (prefersReducedMotion) {
+      el.setAttribute("data-reveal-state", "in");
       return;
     }
 
     const observer = getSharedObserver();
     if (!observer) {
-      el.setAttribute("data-revealed", "true");
+      el.setAttribute("data-reveal-state", "in");
       return;
     }
 
-    callbacks.set(el, () => {
-      el.setAttribute("data-revealed", "true");
+    syncElementRevealState(el);
+
+    handlers.set(el, (entry) => {
+      if (entry.isIntersecting) {
+        el.setAttribute("data-reveal-state", "in");
+      } else if (entry.boundingClientRect.top > 0) {
+        el.setAttribute("data-reveal-state", "out-below");
+      } else {
+        el.setAttribute("data-reveal-state", "out-above");
+      }
     });
     observer.observe(el);
 
+    const onHashChange = () => {
+      window.requestAnimationFrame(() => syncElementRevealState(el));
+    };
+    window.addEventListener("hashchange", onHashChange);
+
     return () => {
-      callbacks.delete(el);
+      window.removeEventListener("hashchange", onHashChange);
+      handlers.delete(el);
       observer.unobserve(el);
     };
   }, []);
@@ -85,11 +101,7 @@ export function Reveal({
   const Component = as;
 
   return (
-    <Component
-      ref={ref}
-      className={cn("reveal-item", className)}
-      style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
-    >
+    <Component ref={ref} className={cn("reveal-item", className)}>
       {children}
     </Component>
   );

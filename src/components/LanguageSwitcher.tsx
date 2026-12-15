@@ -1,9 +1,8 @@
 "use client";
 
-import * as React from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/routing";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
@@ -33,10 +32,10 @@ export function LanguageSwitcher() {
       <DropdownMenuTrigger
         className={cn(
           buttonVariants({ variant: "outline", size: "icon" }),
-          "shrink-0",
+          "size-8 md:size-9 shrink-0",
         )}
       >
-        <Globe className="h-[1.2rem] w-[1.2rem]" />
+        <Globe className="h-4 w-4" />
         <span className="sr-only">Toggle language</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -44,7 +43,7 @@ export function LanguageSwitcher() {
           <DropdownMenuItem
             key={l.code}
             onClick={() => switchLocale(l.code)}
-            className={locale === l.code ? "bg-muted" : ""}
+            className={cn("min-h-10 md:min-h-0", locale === l.code && "bg-muted")}
           >
             {l.label}
           </DropdownMenuItem>

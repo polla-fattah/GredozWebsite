@@ -1,48 +1,50 @@
-"use client"
-
-import { useTranslations } from "next-intl"
+import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/routing"
+import { Section } from "@/components/ui/section"
+import { EditorialSketch } from "@/components/ui/editorial-sketch"
+import { brandRich } from "@/lib/rich-text"
 import { ArrowRight } from "lucide-react"
-import { TechGrid, NodeTopologyGraph, AmbientGlow } from "@/components/ui/background-patterns"
-import { Reveal } from "@/components/ui/reveal"
 
-export function AboutStats() {
-  const t = useTranslations("About")
-  const tAbout = useTranslations("AboutPage")
+export async function AboutStats() {
+  const [t, tAboutPage] = await Promise.all([
+    getTranslations("About"),
+    getTranslations("AboutPage"),
+  ])
 
   return (
-    <section id="about" className="relative py-14 md:py-20 bg-foreground text-background overflow-hidden">
-      <TechGrid variant="dark" mask="faded" />
-      <AmbientGlow position="top-left" className="opacity-55 md:opacity-50" />
-      <NodeTopologyGraph color="background" />
+    <Section surface="subtle" bordered>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div className="lg:col-span-6 space-y-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight leading-[1.14] text-balance text-foreground">
+            {t.rich("title", brandRich)}
+          </h2>
+          <EditorialSketch
+            lightSrc="/images/sketches/knot-light.png"
+            darkSrc="/images/sketches/knot-dark.png"
+            width={942}
+            height={222}
+            sizes="(max-width: 640px) 260px, 300px"
+            flipRtl
+            className="w-full max-w-[260px] sm:max-w-[300px] pt-2"
+          />
+        </div>
 
-      <div className="container max-w-7xl mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <Reveal className="lg:col-span-5 flex flex-col justify-start">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-tight">
-              {t.rich("title", {
-                italic: (chunks) => <span>{chunks}</span>
-              })}
-            </h2>
-          </Reveal>
-
-          <Reveal delay={90} className="lg:col-span-7 flex flex-col gap-6 justify-start">
-            <p className="text-base sm:text-lg md:text-xl text-background/80 leading-relaxed font-light">
-              {t("description")}
-            </p>
-
-            <div className="pt-2">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold tracking-wider uppercase text-background hover:text-background/80 transition-colors group"
-              >
-                <span>{tAbout("learnMore")}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180 transition-transform" />
-              </Link>
-            </div>
-          </Reveal>
+        <div className="lg:col-span-6 flex flex-col gap-6">
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            {t("description")}
+          </p>
+          <Link
+            href="/about"
+            className="group inline-flex items-center gap-2 min-h-11 md:min-h-0 text-sm font-medium text-foreground hover:text-brand transition-colors w-fit"
+          >
+            <span>{tAboutPage("learnMore")}</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+            />
+          </Link>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

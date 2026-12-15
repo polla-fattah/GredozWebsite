@@ -3,8 +3,6 @@ export interface TeamMemberData {
   aliases: string[]
   image: string
   github?: string
-  linkedin?: string
-  featured?: boolean
   technologies: string[]
   specialties: string[]
 }
@@ -12,27 +10,26 @@ export interface TeamMemberData {
 export const TEAM_MEMBERS_DATA: TeamMemberData[] = [
   {
     slug: "hassan_rohz",
-    aliases: ["hassan-rohz", "hassan_rohz", "hassan"],
+    aliases: ["hassan-rohz", "hassan"],
     image: "/images/team/hezhin.png",
-    featured: true,
     specialties: [
       "Executive Leadership & Governance",
       "Strategic Product Vision",
       "Venture Architecture & Scaling",
       "Client Partnership Strategy",
-      "Cross-Disciplinary Team Culture"
+      "Cross-Disciplinary Team Culture",
     ],
     technologies: [
       "Business Architecture",
       "Agile Strategy",
       "Enterprise Operations",
       "Product Management",
-      "Digital Transformation"
-    ]
+      "Digital Transformation",
+    ],
   },
   {
     slug: "polla_fattah",
-    aliases: ["polla-fattah", "polla_fattah", "polla"],
+    aliases: ["polla-fattah", "polla"],
     image: "/images/team/polla-fattah.png",
     github: "https://github.com/polla-fattah",
     specialties: [
@@ -40,7 +37,7 @@ export const TEAM_MEMBERS_DATA: TeamMemberData[] = [
       "Statistical Modeling & Analytics",
       "Machine Learning Systems",
       "Database Architecture & Indexing",
-      "Technical Feasibility Consulting"
+      "Technical Feasibility Consulting",
     ],
     technologies: [
       "Python",
@@ -48,19 +45,19 @@ export const TEAM_MEMBERS_DATA: TeamMemberData[] = [
       "SQL & NoSQL",
       "Data Mining",
       "Statistical Analysis",
-      "Distributed Systems"
-    ]
+      "Distributed Systems",
+    ],
   },
   {
     slug: "harem_kerkuky",
-    aliases: ["harem-kerkuky", "harem_kerkuky", "harem"],
+    aliases: ["harem-kerkuky", "harem"],
     image: "/images/team/harem.png",
     specialties: [
       "Agile & Scrum Orchestration",
       "Scope & Risk Governance",
       "Cross-Functional Team Leadership",
       "Milestone Tracking & Sprint Audits",
-      "Client Communication & Reporting"
+      "Client Communication & Reporting",
     ],
     technologies: [
       "Jira",
@@ -68,19 +65,19 @@ export const TEAM_MEMBERS_DATA: TeamMemberData[] = [
       "Risk Modeling",
       "Kanban",
       "CI/CD Release Governance",
-      "QA Frameworks"
-    ]
+      "QA Frameworks",
+    ],
   },
   {
     slug: "majeed_omar",
-    aliases: ["majeed-omar", "majeed_omar", "majeed"],
+    aliases: ["majeed-omar", "majeed"],
     image: "/images/team/full.png",
     specialties: [
       "Full-Stack Web Architecture",
       "Cross-Platform Mobile Development",
       "API Gateway & Microservices Design",
       "Database Schema Optimization",
-      "Modern Component-Driven UI"
+      "Modern Component-Driven UI",
     ],
     technologies: [
       "Laravel",
@@ -89,19 +86,19 @@ export const TEAM_MEMBERS_DATA: TeamMemberData[] = [
       "TypeScript",
       "Tailwind CSS",
       "PostgreSQL",
-      "REST APIs"
-    ]
+      "REST APIs",
+    ],
   },
   {
     slug: "mustafa_abdo",
-    aliases: ["mustafa-abdo", "mustafa_abdo", "mustafa"],
+    aliases: ["mustafa-abdo", "mustafa"],
     image: "/images/team/mito.png",
     specialties: [
       "Deep Learning & Neural Architectures",
       "Natural Language Processing (NLP)",
       "Predictive Modeling & Inference",
       "Vector Search & Retrieval Systems",
-      "Automated Data Pipelines"
+      "Automated Data Pipelines",
     ],
     technologies: [
       "Python",
@@ -110,19 +107,19 @@ export const TEAM_MEMBERS_DATA: TeamMemberData[] = [
       "FastAPI",
       "Vector Databases",
       "Docker",
-      "Scikit-Learn"
-    ]
+      "Scikit-Learn",
+    ],
   },
   {
     slug: "yahya_meewan",
-    aliases: ["yahya-meewan", "yahya_meewan", "yahya"],
+    aliases: ["yahya-meewan", "yahya"],
     image: "/images/team/yahya.png",
     specialties: [
       "Design System Implementation",
       "Reactive Frontend Architecture",
       "Animation & Micro-Interactions",
       "Core Web Vitals & Speed Optimization",
-      "Cross-Browser Accessibility"
+      "Cross-Browser Accessibility",
     ],
     technologies: [
       "React",
@@ -131,19 +128,19 @@ export const TEAM_MEMBERS_DATA: TeamMemberData[] = [
       "Tailwind CSS",
       "Framer Motion",
       "HTML5 / CSS3",
-      "Web Vitals"
-    ]
+      "Web Vitals",
+    ],
   },
   {
     slug: "elaf_baban",
-    aliases: ["elaf-baban", "elaf_baban", "elaf"],
+    aliases: ["elaf-baban", "elaf"],
     image: "/images/team/elaf.png",
     specialties: [
       "High-Concurrency Backend Architecture",
       "Enterprise Database Normalization",
       "Role-Based Access Control & Security",
       "Public Sector System Compliance",
-      "Queue & Job Processing Pipelines"
+      "Queue & Job Processing Pipelines",
     ],
     technologies: [
       "PHP",
@@ -152,9 +149,9 @@ export const TEAM_MEMBERS_DATA: TeamMemberData[] = [
       "PostgreSQL",
       "Redis",
       "Docker",
-      "AWS"
-    ]
-  }
+      "AWS",
+    ],
+  },
 ]
 
 export function findTeamMember(slug: string): TeamMemberData | undefined {

@@ -1,24 +1,18 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "../globals.css";
-import "lenis/dist/lenis.css";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
-import { pickMessages } from "@/i18n/pick";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
-import SmoothScroll from "@/components/SmoothScroll";
+import type { Metadata } from "next"
+import localFont from "next/font/local"
+import "../globals.css"
+import "lenis/dist/lenis.css"
+import { NextIntlClientProvider } from "next-intl"
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
+import { notFound } from "next/navigation"
+import { routing } from "@/i18n/routing"
+import { ThemeProvider } from "@/components/theme-provider"
+import { Navbar } from "@/components/layout/navbar"
+import { Footer } from "@/components/layout/footer"
+import SmoothScroll from "@/components/SmoothScroll"
 
 const arkanGraphik = localFont({
   src: [
-    {
-      path: "../../fonts/Arkan_Graphik-Light.woff2",
-      weight: "300",
-      style: "normal",
-    },
     {
       path: "../../fonts/Arkan_Graphik-Regular.woff2",
       weight: "400",
@@ -34,32 +28,31 @@ const arkanGraphik = localFont({
       weight: "600",
       style: "normal",
     },
-    {
-      path: "../../fonts/Arkan_Graphik-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
   ],
   variable: "--font-arkan",
   display: "swap",
-});
+})
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return routing.locales.map((locale) => ({ locale }))
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: string }>
 }): Promise<Metadata> {
-  const { locale } = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const { locale } = await params
+  if (!routing.locales.includes(locale as "en" | "ar" | "ku")) {
+    return {}
+  }
+  setRequestLocale(locale)
+  const t = await getTranslations({ locale, namespace: "Metadata" })
+
   return {
     metadataBase: new URL("https://gredoz.com"),
     title: {
-      template: `%s | ${t("defaultTitle")}`,
+      template: "%s",
       default: t("defaultTitle"),
     },
     description: t("defaultDescription"),
@@ -77,7 +70,7 @@ export async function generateMetadata({
       "Kurdistan tech solutions",
       "Iraq IT services",
       "custom web apps",
-      "mobile app development"
+      "mobile app development",
     ],
     authors: [{ name: "Gredoz" }],
     creator: "Gredoz",
@@ -85,21 +78,21 @@ export async function generateMetadata({
     alternates: {
       canonical: `/${locale}`,
       languages: {
-        "en": "/en",
-        "ar": "/ar",
-        "ku": "/ku",
+        en: "/en",
+        ar: "/ar",
+        ku: "/ku",
         "x-default": "/en",
       },
     },
     openGraph: {
       title: {
-        template: `%s | ${t("defaultTitle")}`,
+        template: "%s",
         default: t("defaultTitle"),
       },
       description: t("defaultDescription"),
       url: `https://gredoz.com/${locale}`,
       siteName: t("defaultTitle"),
-      locale: locale,
+      locale,
       type: "website",
       images: [
         {
@@ -107,13 +100,13 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           alt: t("defaultTitle"),
-        }
-      ]
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: {
-        template: `%s | ${t("defaultTitle")}`,
+        template: "%s",
         default: t("defaultTitle"),
       },
       description: t("defaultDescription"),
@@ -131,31 +124,46 @@ export async function generateMetadata({
       ],
     },
     manifest: "/site.webmanifest",
-  };
+  }
 }
 
 export default async function LocaleLayout({
   children,
   params,
 }: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  const { locale } = await params
   if (!routing.locales.includes(locale as "en" | "ar" | "ku")) {
-    notFound();
+    notFound()
   }
+  setRequestLocale(locale)
 
-  const allMessages = (await getMessages()) as Record<string, unknown>;
-  const layoutMessages = pickMessages(allMessages, ["Navbar", "Footer"]);
-  const dir = locale === "ar" || locale === "ku" ? "rtl" : "ltr";
+  const allMessages = (await getMessages()) as Record<string, unknown>
+  const layoutMessages = { Navbar: allMessages.Navbar }
+  const dir = locale === "ar" || locale === "ku" ? "rtl" : "ltr"
+  const skipLabel =
+    locale === "ku"
+      ? "بڕۆ بۆ ناوەڕۆکی سەرەکی"
+      : locale === "ar"
+        ? "انتقل إلى المحتوى الرئيسي"
+        : "Skip to main content"
 
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning>
-      <body
-        className={`${arkanGraphik.variable} font-sans antialiased selection:bg-foreground selection:text-background`}
-      >
+    <html
+      lang={locale}
+      dir={dir}
+      className={arkanGraphik.variable}
+      suppressHydrationWarning
+    >
+      <body className="font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-foreground"
+        >
+          {skipLabel}
+        </a>
         <NextIntlClientProvider locale={locale} messages={layoutMessages}>
           <SmoothScroll>
             <ThemeProvider
@@ -166,7 +174,9 @@ export default async function LocaleLayout({
             >
               <div className="min-h-screen flex flex-col overflow-x-clip">
                 <Navbar />
-                <main className="flex-1">{children}</main>
+                <main id="main-content" className="flex-1">
+                  {children}
+                </main>
                 <Footer />
               </div>
             </ThemeProvider>
@@ -174,5 +184,5 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
       </body>
     </html>
-  );
+  )
 }

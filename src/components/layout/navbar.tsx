@@ -1,15 +1,14 @@
-"use client";
+"use client"
 
-import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
-import { useTranslations, useLocale } from "next-intl";
-import { Link, usePathname } from "@/i18n/routing";
-import { getBrandLogo } from "@/lib/logo";
-import { ThemeToggle } from "../ThemeToggle";
-import { LanguageSwitcher } from "../LanguageSwitcher";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { Menu } from "lucide-react";
+import { useState, useEffect, useRef } from "react"
+import { useTranslations, useLocale } from "next-intl"
+import { Link, usePathname } from "@/i18n/routing"
+import { BrandLogo } from "@/components/ui/brand-logo"
+import { ThemeToggle } from "../ThemeToggle"
+import { LanguageSwitcher } from "../LanguageSwitcher"
+import { buttonVariants } from "@/components/ui/button-variants"
+import { cn } from "@/lib/utils"
+import { Menu, X } from "lucide-react"
 import {
   Drawer,
   DrawerContent,
@@ -17,142 +16,106 @@ import {
   DrawerTrigger,
   DrawerTitle,
   DrawerClose,
-} from "@/components/ui/drawer";
+} from "@/components/ui/drawer"
 
 export function Navbar() {
-  const t = useTranslations("Navbar");
-  const pathname = usePathname();
-  const locale = useLocale();
+  const t = useTranslations("Navbar")
+  const pathname = usePathname()
+  const locale = useLocale()
 
-  const lightLogo = getBrandLogo(locale, "light");
-  const darkLogo = getBrandLogo(locale, "dark");
-  const [isScrolled, setIsScrolled] = useState(false);
-  const scrolledRef = useRef(false);
+  const [isScrolled, setIsScrolled] = useState(false)
+  const scrolledRef = useRef(false)
 
   useEffect(() => {
     const updateScrollState = () => {
-      const next = window.scrollY > 10;
+      const next = window.scrollY > 10
       if (scrolledRef.current !== next) {
-        scrolledRef.current = next;
-        setIsScrolled(next);
+        scrolledRef.current = next
+        setIsScrolled(next)
       }
-    };
+    }
 
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
+    updateScrollState()
+    window.addEventListener("scroll", updateScrollState, { passive: true })
+    return () => window.removeEventListener("scroll", updateScrollState)
+  }, [])
 
   const isActive = (path: string) => {
     if (path === "/") {
-      return pathname === "/";
+      return pathname === "/"
     }
-    return pathname === path || pathname.startsWith(`${path}/`);
-  };
+    return pathname === path || pathname.startsWith(`${path}/`)
+  }
+
+  const navLinks = [
+    { href: "/", label: t("home") },
+    { href: "/services", label: t("services") },
+    { href: "/about", label: t("about") },
+    { href: "/team", label: t("team") },
+  ]
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
-      <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background/90 via-background/55 to-transparent transition-opacity duration-300 ease-out",
-          isScrolled ? "opacity-100 backdrop-blur-md" : "opacity-0",
-        )}
-        style={{
-          maskImage:
-            "linear-gradient(to bottom, black 0%, black 28%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0.24) 78%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 0%, black 28%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0.24) 78%, transparent 100%)",
-        }}
-      />
+    <header
+      className={cn(
+        "fixed top-0 inset-x-0 z-50 transition-colors duration-200",
+        isScrolled
+          ? "bg-background md:bg-background/85 md:backdrop-blur-md border-b border-border/80"
+          : "bg-transparent border-b border-transparent"
+      )}
+    >
       <Drawer shouldScaleBackground={false}>
-        <div className="container relative z-10 flex h-16 max-w-7xl mx-auto items-center justify-between px-4 md:px-6">
-          <div className="flex items-center gap-4 md:gap-2">
-            <Link href="/" className="flex items-center">
-              <Image
-                src={lightLogo.src}
-                alt="Gredoz Logo"
-                width={lightLogo.width}
-                height={lightLogo.height}
-                unoptimized
-                loading="lazy"
-                decoding="async"
-                className="block dark:hidden h-8 w-auto hover:opacity-80 transition-opacity"
-              />
-              <Image
-                src={darkLogo.src}
-                alt="Gredoz Logo"
-                width={darkLogo.width}
-                height={darkLogo.height}
-                unoptimized
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="hidden dark:block h-8 w-auto hover:opacity-80 transition-opacity"
-              />
-            </Link>
-          </div>
+        <div className="container relative z-10 flex h-16 max-w-7xl mx-auto items-center justify-between px-5 sm:px-6">
+          <Link href="/" className="flex items-center shrink-0">
+            <BrandLogo locale={locale} eager className="h-7 sm:h-8" />
+          </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex flex-1 items-center justify-center gap-8 text-[13px] tracking-wide uppercase font-semibold">
-            <Link
-              href="/"
-              className={cn(
-                "transition-colors hover:text-foreground",
-                isActive("/") ? "text-foreground" : "text-foreground/80",
-              )}
-            >
-              {t("home")}
-            </Link>
-            <Link
-              href="/services"
-              className={cn(
-                "transition-colors hover:text-foreground",
-                isActive("/services")
-                  ? "text-foreground"
-                  : "text-foreground/80",
-              )}
-            >
-              {t("services")}
-            </Link>
-            <Link
-              href="/about"
-              className={cn(
-                "transition-colors hover:text-foreground",
-                isActive("/about") ? "text-foreground" : "text-foreground/80",
-              )}
-            >
-              {t("about")}
-            </Link>
-            <Link
-              href="/team"
-              className={cn(
-                "transition-colors hover:text-foreground",
-                isActive("/team") ? "text-foreground" : "text-foreground/80",
-              )}
-            >
-              {t("team")}
-            </Link>
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center justify-center gap-8 text-sm font-medium"
+          >
+            {navLinks.map((item) => {
+              const active = isActive(item.href)
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative py-1 transition-colors",
+                    active
+                      ? "text-foreground font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-brand rounded-full"
+                    />
+                  )}
+                </Link>
+              )
+            })}
           </nav>
 
-          {/* Actions */}
-          <div className="flex items-center gap-1 md:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <ThemeToggle />
             <LanguageSwitcher />
             <DrawerTrigger
               className={cn(
                 buttonVariants({ variant: "outline", size: "icon" }),
-                "md:hidden shrink-0",
+                "md:hidden size-8 shrink-0"
               )}
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only">Toggle navigation menu</span>
             </DrawerTrigger>
             <Link
               href="/contact"
               className={cn(
-                buttonVariants({ variant: "default" }),
-                "hidden md:inline-flex rounded-xl px-6 h-10 text-[13px] tracking-wide font-semibold bg-foreground text-background hover:bg-foreground/90 transition-all",
+                buttonVariants({ variant: "brand", size: "sm" }),
+                "hidden md:inline-flex px-4 h-9 text-xs font-semibold"
               )}
             >
               {t("getStarted")}
@@ -161,79 +124,65 @@ export function Navbar() {
         </div>
 
         <DrawerContent>
-          <div className="px-6 pb-8 pt-4">
-            <DrawerTitle className="sr-only">Navigation Menu</DrawerTitle>
-            <DrawerDescription className="sr-only">
-              Site navigation links
-            </DrawerDescription>
-            <nav className="flex flex-col gap-6 mt-4">
+          <div className="px-6 pb-8 pt-3">
+            <div className="flex items-center justify-between pb-2">
+              <DrawerTitle className="sr-only">Navigation Menu</DrawerTitle>
+              <DrawerDescription className="sr-only">
+                Site navigation links
+              </DrawerDescription>
               <DrawerClose asChild>
-                <Link
-                  href="/"
+                <button
+                  type="button"
+                  aria-label="Close navigation menu"
                   className={cn(
-                    "block px-2 py-1 text-2xl font-medium transition-colors hover:text-foreground",
-                    isActive("/") ? "text-foreground" : "text-muted-foreground",
+                    buttonVariants({ variant: "ghost", size: "icon" }),
+                    "ms-auto size-9 text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  {t("home")}
-                </Link>
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
               </DrawerClose>
-              <DrawerClose asChild>
-                <Link
-                  href="/services"
-                  className={cn(
-                    "block px-2 py-1 text-2xl font-medium transition-colors hover:text-foreground",
-                    isActive("/services")
-                      ? "text-foreground"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  {t("services")}
-                </Link>
-              </DrawerClose>
-              <DrawerClose asChild>
-                <Link
-                  href="/about"
-                  className={cn(
-                    "block px-2 py-1 text-2xl font-medium transition-colors hover:text-foreground",
-                    isActive("/about")
-                      ? "text-foreground"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  {t("about")}
-                </Link>
-              </DrawerClose>
-              <DrawerClose asChild>
-                <Link
-                  href="/team"
-                  className={cn(
-                    "block px-2 py-1 text-2xl font-medium transition-colors hover:text-foreground",
-                    isActive("/team")
-                      ? "text-foreground"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  {t("team")}
-                </Link>
-              </DrawerClose>
-              <DrawerClose asChild>
-                <Link
-                  href="/contact"
-                  className={cn(
-                    "block px-2 py-1 text-2xl font-medium transition-colors hover:text-foreground",
-                    isActive("/contact")
-                      ? "text-foreground"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  {t("getStarted")}
-                </Link>
-              </DrawerClose>
+            </div>
+            <nav
+              aria-label="Mobile navigation"
+              className="flex flex-col divide-y divide-border"
+            >
+              {navLinks.map((item) => {
+                const active = isActive(item.href)
+                return (
+                  <DrawerClose key={item.href} asChild>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex items-center justify-between py-4 text-xl font-medium transition-colors",
+                        active
+                          ? "text-brand font-semibold"
+                          : "text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                    </Link>
+                  </DrawerClose>
+                )
+              })}
+              <div className="pt-5">
+                <DrawerClose asChild>
+                  <Link
+                    href="/contact"
+                    className={cn(
+                      buttonVariants({ variant: "brand", size: "lg" }),
+                      "w-full h-12 text-sm font-semibold"
+                    )}
+                  >
+                    {t("getStarted")}
+                  </Link>
+                </DrawerClose>
+              </div>
             </nav>
           </div>
         </DrawerContent>
       </Drawer>
     </header>
-  );
+  )
 }

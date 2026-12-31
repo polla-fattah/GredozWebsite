@@ -4,7 +4,11 @@ import { PageHero } from "@/components/ui/page-hero"
 import { Section, SectionHeader } from "@/components/ui/section"
 import { Team } from "@/components/sections/Team"
 import { brandRich } from "@/lib/rich-text"
-import { buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo"
 import { Code2, Cpu, Database, Layers, MapPin, ShieldCheck } from "lucide-react"
 
 export async function generateMetadata({
@@ -31,7 +35,14 @@ export default async function AboutPage({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const t = await getTranslations("AboutPage")
+  const [t, tNav] = await Promise.all([
+    getTranslations("AboutPage"),
+    getTranslations("Navbar"),
+  ])
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: tNav("home"), path: "" },
+    { name: tNav("about"), path: "/about" },
+  ])
 
   const hubPillars = [
     {
@@ -66,6 +77,12 @@ export default async function AboutPage({
 
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
       <PageHero
         title={t.rich("heroTitle", brandRich)}
         subtitle={t("heroSubtitle")}

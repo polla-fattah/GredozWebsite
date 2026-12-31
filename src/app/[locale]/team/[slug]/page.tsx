@@ -5,7 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Link } from "@/i18n/routing"
 import { Reveal } from "@/components/ui/reveal"
 import { findTeamMember, TEAM_MEMBERS_DATA } from "@/lib/team-data"
-import { buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo"
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react"
 
 export async function generateStaticParams() {
@@ -59,9 +63,15 @@ export default async function TeamMemberDetailsPage({
     notFound()
   }
 
-  const [t, tTeam] = await Promise.all([
+  const [t, tTeam, tNav] = await Promise.all([
     getTranslations("TeamDetails"),
     getTranslations("Team"),
+    getTranslations("Navbar"),
+  ])
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: tNav("home"), path: "" },
+    { name: tNav("team"), path: "/team" },
+    { name: t(`${member.slug}.title`), path: `/team/${member.slug}` },
   ])
 
   const rawSpecialties = t.raw(`${member.slug}.specialties`)
@@ -79,6 +89,12 @@ export default async function TeamMemberDetailsPage({
 
   return (
     <article className="bg-background text-foreground pt-28 pb-16 sm:pt-32 sm:pb-20 md:pt-40 md:pb-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
       <div className="max-w-3xl mx-auto px-5 sm:px-6 flex flex-col gap-10 md:gap-14">
         <div>
           <Link

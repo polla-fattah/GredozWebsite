@@ -4,7 +4,11 @@ import { PageHero } from "@/components/ui/page-hero"
 import { Section } from "@/components/ui/section"
 import { Team } from "@/components/sections/Team"
 import { brandRich } from "@/lib/rich-text"
-import { buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo"
 
 export async function generateMetadata({
   params,
@@ -30,10 +34,23 @@ export default async function TeamPage({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const tPage = await getTranslations("TeamPage")
+  const [tPage, tNav] = await Promise.all([
+    getTranslations("TeamPage"),
+    getTranslations("Navbar"),
+  ])
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: tNav("home"), path: "" },
+    { name: tNav("team"), path: "/team" },
+  ])
 
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
       <PageHero
         title={tPage.rich("heroTitle", brandRich)}
         subtitle={tPage("heroSubtitle")}

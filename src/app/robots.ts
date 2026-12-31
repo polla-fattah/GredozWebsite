@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/api/',
     },
-    sitemap: 'https://gredoz.com/sitemap.xml',
+    sitemap: 'https://gredoz.krd/sitemap.xml',
   }
 }

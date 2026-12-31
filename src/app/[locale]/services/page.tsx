@@ -8,7 +8,11 @@ import { Process } from "@/components/sections/Process"
 import { Cta } from "@/components/sections/Cta"
 import { ServicePillar, type ServicePillarItem } from "@/components/sections/ServicePillar"
 import { brandRich } from "@/lib/rich-text"
-import { buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo"
 import { Code2, Cpu, Database } from "lucide-react"
 
 export async function generateMetadata({
@@ -35,7 +39,14 @@ export default async function ServicesPage({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const t = await getTranslations("ServicesPage")
+  const [t, tNav] = await Promise.all([
+    getTranslations("ServicesPage"),
+    getTranslations("Navbar"),
+  ])
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: tNav("home"), path: "" },
+    { name: tNav("services"), path: "/services" },
+  ])
 
   const metrics = [
     { val: t("metrics.m1_val"), label: t("metrics.m1_label") },
@@ -70,6 +81,12 @@ export default async function ServicesPage({
 
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
       <PageHero
         title={t.rich("title", brandRich)}
         subtitle={t("subtitle")}

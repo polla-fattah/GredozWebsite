@@ -10,6 +10,11 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import SmoothScroll from "@/components/SmoothScroll"
+import {
+  buildSiteGraphJsonLd,
+  getOpenGraphLocales,
+  serializeJsonLd,
+} from "@/lib/seo"
 
 const arkanGraphik = localFont({
   src: [
@@ -48,9 +53,10 @@ export async function generateMetadata({
   }
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: "Metadata" })
+  const { ogLocale, alternateOgLocales } = getOpenGraphLocales(locale)
 
   return {
-    metadataBase: new URL("https://gredoz.com"),
+    metadataBase: new URL("https://gredoz.krd"),
     title: {
       template: "%s",
       default: t("defaultTitle"),
@@ -71,6 +77,11 @@ export async function generateMetadata({
       "Iraq IT services",
       "custom web apps",
       "mobile app development",
+      "چارەسەری نەرمەکاڵا",
+      "کۆمپانیای ئایتی لە هەولێر",
+      "ڕەقەکاڵا و داتا کوردستان",
+      "شركة برمجيات أربيل",
+      "حلول البرمجيات والأجهزة والبيانات",
     ],
     authors: [{ name: "Gredoz" }],
     creator: "Gredoz",
@@ -81,7 +92,7 @@ export async function generateMetadata({
         en: "/en",
         ar: "/ar",
         ku: "/ku",
-        "x-default": "/en",
+        "x-default": "/ku",
       },
     },
     openGraph: {
@@ -90,9 +101,10 @@ export async function generateMetadata({
         default: t("defaultTitle"),
       },
       description: t("defaultDescription"),
-      url: `https://gredoz.com/${locale}`,
+      url: `https://gredoz.krd/${locale}`,
       siteName: t("defaultTitle"),
-      locale,
+      locale: ogLocale,
+      alternateLocale: alternateOgLocales,
       type: "website",
       images: [
         {
@@ -140,8 +152,39 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale)
 
-  const allMessages = (await getMessages()) as Record<string, unknown>
+  const [allMessages, tNav, tFooter, tMeta] = await Promise.all([
+    getMessages() as Promise<Record<string, unknown>>,
+    getTranslations({ locale, namespace: "Navbar" }),
+    getTranslations({ locale, namespace: "Footer" }),
+    getTranslations({ locale, namespace: "Metadata" }),
+  ])
   const layoutMessages = { Navbar: allMessages.Navbar }
+  const siteGraphJsonLd = buildSiteGraphJsonLd({
+    locale,
+    description: tMeta("defaultDescription"),
+    sections: [
+      {
+        name: tNav("services"),
+        description: tMeta("Services.description"),
+        path: "/services",
+      },
+      {
+        name: tNav("about"),
+        description: tMeta("About.description"),
+        path: "/about",
+      },
+      {
+        name: tNav("team"),
+        description: tMeta("Team.description"),
+        path: "/team",
+      },
+      {
+        name: tFooter("contact"),
+        description: tMeta("Contact.description"),
+        path: "/contact",
+      },
+    ],
+  })
   const dir = locale === "ar" || locale === "ku" ? "rtl" : "ltr"
   const skipLabel =
     locale === "ku"
@@ -158,6 +201,12 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(siteGraphJsonLd),
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-foreground"

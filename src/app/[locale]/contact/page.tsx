@@ -9,7 +9,11 @@ import {
   type ContactServiceOption,
 } from "@/components/sections/ContactForm"
 import { brandRich } from "@/lib/rich-text"
-import { buildPageMetadata } from "@/lib/seo"
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo"
 
 export async function generateMetadata({
   params,
@@ -36,7 +40,15 @@ export default async function ContactPage({
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("ContactPage")
+  const [t, tNav, tFooter] = await Promise.all([
+    getTranslations("ContactPage"),
+    getTranslations("Navbar"),
+    getTranslations("Footer"),
+  ])
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: tNav("home"), path: "" },
+    { name: tFooter("contact"), path: "/contact" },
+  ])
 
   const serviceOptions: ContactServiceOption[] = [
     { id: "software", label: t("form.services.software") },
@@ -53,6 +65,12 @@ export default async function ContactPage({
 
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
       <PageHero
         title={t.rich("title", brandRich)}
         subtitle={t("subtitle")}

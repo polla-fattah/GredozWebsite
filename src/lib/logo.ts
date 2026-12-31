@@ -11,8 +11,9 @@ export function getBrandLogo(
   locale: string,
   mode: "light" | "dark",
 ): BrandLogoSpec {
-  const width = locale === "ar" ? 542 : locale === "ku" ? 455 : 526;
-  const suffix = locale === "ar" ? "-ar" : locale === "ku" ? "-ku" : "";
+  const isKurdishLogo = locale === "ar" || locale === "ku";
+  const width = isKurdishLogo ? 455 : 526;
+  const suffix = isKurdishLogo ? "-ku" : "";
   return {
     src: `/logo/${mode}-mode${suffix}.webp`,
     width,
